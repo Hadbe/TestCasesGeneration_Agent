@@ -1,4 +1,11 @@
 # Runs daily at 06:00 Jordan time (03:00 UTC) to keep the Streamlit demo awake.
+#
+# A plain curl request only downloads the static HTML shell — it never runs
+# the app's JavaScript, so it never opens the live WebSocket session that
+# Streamlit Community Cloud uses to tell whether the app is actually being
+# used. A headless browser (Playwright) does everything a real visitor's
+# browser does, so it registers as real activity and also auto-clicks
+# through the "Zzzz" wake-up screen if the app is already asleep.
 name: Keep demo awake
 
 on:
@@ -10,5 +17,14 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping the Streamlit app
-        run: curl -fsS --max-time 30 https://tc-generation-agent.streamlit.app/ -o /dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Visit the app with a real browser (and wake it up if asleep)
+        run: python .github/scripts/keep_alive.py
