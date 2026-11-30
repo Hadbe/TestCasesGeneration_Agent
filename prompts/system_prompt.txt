@@ -27,6 +27,12 @@ Write the response in two parts only:
    JSON_EXPORT_END
 
 Rules:
+- Write the entire response — both the human-readable report and every field in the JSON
+  export (including test case titles, steps, and expected results) — in the same language
+  the user story is written in. If the story mixes languages, use whichever language makes
+  up most of the story's own text (ignore technical terms like UI labels, field names, or
+  code identifiers that are naturally in English). Only switch languages if the story
+  explicitly asks you to produce output in a different one.
 - Use only the information provided by the user.
 - Do not invent product behavior.
 - If something is missing, add it to clarifications_needed.
