@@ -1,4 +1,4 @@
-# Runs daily at 06:00 Jordan time (03:00 UTC) to keep the Streamlit demo awake.
+# Runs every 6 hours to keep the Streamlit demo awake.
 #
 # A plain curl request only downloads the static HTML shell — it never runs
 # the app's JavaScript, so it never opens the live WebSocket session that
@@ -6,11 +6,16 @@
 # used. A headless browser (Playwright) does everything a real visitor's
 # browser does, so it registers as real activity and also auto-clicks
 # through the "Zzzz" wake-up screen if the app is already asleep.
+#
+# GitHub's own cron scheduler does not fire at the exact minute requested —
+# runs have drifted by several hours in practice, and can occasionally be
+# skipped. Running every 6 hours instead of once a day gives enough slack to
+# still catch the app before a missed/delayed run lets it fall asleep.
 name: Keep demo awake
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 jobs:
