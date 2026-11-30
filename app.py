@@ -4,6 +4,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from io import BytesIO
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import streamlit as st
@@ -284,7 +285,10 @@ with st.sidebar:
             objective = json.loads(run["json"].read_text(encoding="utf-8")).get("test_objective", "")
         except (json.JSONDecodeError, OSError):
             objective = ""
-        timestamp = datetime.fromtimestamp(run["mtime"]).strftime("%Y-%m-%d %H:%M")
+        timestamp = (
+            datetime.fromtimestamp(run["mtime"], tz=ZoneInfo("Asia/Amman"))
+            .strftime("%Y-%m-%d %H:%M")
+        )
         caption = objective[:60] + ("…" if len(objective) > 60 else "")
         clicked = st.button(timestamp, key=f"history_{run['dir'].name}", width="stretch")
         if caption:
